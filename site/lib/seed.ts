@@ -1,6 +1,9 @@
 // Starting content. It is copied into the database on first run only.
 export const settings = {
-  contact_email: '', // The contact line stays hidden while this is empty.
+  // Each contact line stays hidden while its value is empty.
+  contact_email: '',
+  contact_phone: '',
+  telegram_url: '',
   ams_url: 'https://ams.minimaldigital.dev',
 };
 

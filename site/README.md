@@ -15,6 +15,8 @@ The database is created on first start at `data/site.db`, or at `DATABASE_PATH`.
 
 ```sql
 UPDATE settings SET value = 'you@example.com' WHERE key = 'contact_email';  -- shows the contact line
+UPDATE settings SET value = '012345678' WHERE key = 'contact_phone';
+UPDATE settings SET value = 'https://t.me/yourname' WHERE key = 'telegram_url';
 UPDATE guides SET video_url = 'https://youtu.be/...' WHERE slug = 'getting-started';
 UPDATE plans SET monthly_cents = 299, yearly_cents = 2900 WHERE slug = 'starter';
 ```

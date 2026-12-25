@@ -74,8 +74,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 footer { background: var(--ink); color: var(--ground); }
 footer .wrap { padding-block: clamp(64px, 9vw, 120px) 32px; }
-footer .big { display: inline-block; max-width: 100%; margin: 0; font: 400 clamp(26px, 4.4vw, 52px)/1.15 var(--display); color: #d9bb72; overflow-wrap: anywhere; }
+footer .big { display: inline-block; max-width: 100%; margin: 0; font: 400 clamp(17px, 5.8vw, 52px)/1.15 var(--display); color: #d9bb72; overflow-wrap: anywhere; }
 footer a.big:hover { color: #f0dba6; }
+footer .reach { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 4px 36px; font-size: 22px; }
+footer .reach a { padding: 8px 0; }
+footer .reach a:hover { color: #f0dba6; }
 footer .small { margin-top: clamp(56px, 8vw, 104px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 16px; color: #b9bbc1; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
