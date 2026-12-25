@@ -1,0 +1,64 @@
+{
+  "getting-started": [
+    {"step": 0, "img": "getting-started-1", "at": [92, 46, 6, 8], "act": "click"},
+    {"step": 1, "img": "getting-started-2", "at": [32.23, 47, 35.54, 6], "act": "type"},
+    {"step": 1, "img": "getting-started-3", "at": [48.47, 86.14, 19.3, 5.71], "act": "click"},
+    {"step": 2, "img": "getting-started-4", "at": [39.29, 32.86, 21.43, 34.29], "act": "look"},
+    {"step": 3, "img": "getting-started-5", "at": [32.23, 45.21, 35.54, 6], "act": "type"},
+    {"step": 3, "img": "getting-started-6", "at": [57.7, 72.21, 10.07, 5.71], "act": "click"},
+    {"step": 4, "img": "getting-started-7", "at": [1.07, 42.21, 22.86, 8], "act": "click"},
+    {"step": 4, "img": "getting-started-8", "at": [2.14, 51.21, 21.79, 7.43], "act": "click"},
+    {"step": 4, "img": "getting-started-9", "at": [92.14, 16.43, 5, 5.14], "act": "click"},
+    {"step": 4, "img": "getting-started-10", "at": [34.73, 31.71, 55.54, 5.43], "act": "type"},
+    {"step": 4, "img": "getting-started-11", "at": [63.04, 82.71, 27.23, 5.71], "act": "click"},
+    {"step": 4, "img": "getting-started-12"}
+  ],
+  "add-your-rooms": [
+    {"step": 0, "img": "add-your-rooms-1", "at": [1.07, 42.21, 22.86, 8], "act": "click"},
+    {"step": 0, "img": "add-your-rooms-2", "at": [2.14, 51.21, 21.79, 7.43], "act": "click"},
+    {"step": 0, "img": "add-your-rooms-3", "at": [92.14, 15.14, 5, 5.14], "act": "click"},
+    {"step": 1, "img": "add-your-rooms-4", "at": [30.45, 48.86, 64.11, 5.43], "act": "type"},
+    {"step": 2, "img": "add-your-rooms-5", "at": [30.45, 52.43, 28.66, 5.43], "act": "type"},
+    {"step": 2, "img": "add-your-rooms-6", "at": [89.91, 52.57, 4.64, 5.14], "act": "click"},
+    {"step": 2, "img": "add-your-rooms-7", "at": [89.91, 54.14, 4.64, 5.14], "act": "click"},
+    {"step": 3, "img": "add-your-rooms-8", "at": [63.04, 82.64, 31.52, 5.71], "act": "click"},
+    {"step": 3, "img": "add-your-rooms-9"}
+  ],
+  "move-a-tenant-in": [
+    {"step": 0, "img": "move-a-tenant-in-1", "at": [1.07, 42.21, 22.86, 8], "act": "click"},
+    {"step": 0, "img": "move-a-tenant-in-2", "at": [2.14, 51.21, 21.79, 7.43], "act": "click"},
+    {"step": 0, "img": "move-a-tenant-in-3", "at": [34.38, 61.14, 8.08, 3.43], "act": "click"},
+    {"step": 0, "img": "move-a-tenant-in-4", "at": [92.95, 53.21, 2.5, 4], "act": "click"},
+    {"step": 1, "img": "move-a-tenant-in-5", "at": [29.38, 23.43, 41.25, 5.43], "act": "type"},
+    {"step": 2, "img": "move-a-tenant-in-6", "at": [29.38, 67.14, 20.09, 5.71], "act": "type"},
+    {"step": 2, "img": "move-a-tenant-in-7", "at": [50.54, 67.14, 20.09, 5.43], "act": "type"},
+    {"step": 2, "img": "move-a-tenant-in-8", "at": [57.35, 77.71, 13.27, 5.43], "act": "click"},
+    {"step": 3, "img": "move-a-tenant-in-9", "at": [50.54, 89, 20.09, 5.71], "act": "click"},
+    {"step": 3, "img": "move-a-tenant-in-10"}
+  ],
+  "collect-monthly-rent": [
+    {"step": 0, "img": "collect-monthly-rent-1", "at": [1.07, 60.14, 22.86, 8], "act": "click"},
+    {"step": 0, "img": "collect-monthly-rent-2", "at": [2.14, 51.14, 21.79, 7.43], "act": "click"},
+    {"step": 0, "img": "collect-monthly-rent-3", "at": [89.29, 15, 3.57, 5.71], "act": "click"},
+    {"step": 1, "img": "collect-monthly-rent-4", "at": [17.43, 52.93, 8.02, 4.57], "act": "click"},
+    {"step": 1, "img": "collect-monthly-rent-5", "at": [16.52, 66.64, 4.25, 3.43], "act": "click"},
+    {"step": 2, "img": "collect-monthly-rent-6", "at": [80.63, 66.43, 2.5, 4], "act": "click"},
+    {"step": 2, "img": "collect-monthly-rent-7", "at": [31.87, 30.86, 11.61, 13.57], "act": "look"},
+    {"step": 2, "img": "collect-monthly-rent-8", "at": [61.8, 86.11, 6.32, 5.71], "act": "click"},
+    {"step": 3, "img": "collect-monthly-rent-9", "at": [92.41, 53.14, 2.5, 4], "act": "click"},
+    {"step": 3, "img": "collect-monthly-rent-10", "at": [39.34, 82.86, 28.78, 5.71], "act": "click"},
+    {"step": 4, "img": "collect-monthly-rent-11", "at": [88.48, 53.14, 2.5, 4], "act": "click"},
+    {"step": 4, "img": "collect-monthly-rent-12"}
+  ],
+  "read-your-report": [
+    {"step": 0, "img": "read-your-report-1", "at": [1.07, 60.14, 22.86, 8], "act": "click"},
+    {"step": 0, "img": "read-your-report-2", "at": [2.14, 51.14, 21.79, 7.43], "act": "click"},
+    {"step": 0, "img": "read-your-report-3"},
+    {"step": 1, "img": "read-your-report-4", "at": [45.85, 26.57, 3.57, 5.71], "act": "click"},
+    {"step": 1, "img": "read-your-report-5"},
+    {"step": 2, "img": "read-your-report-6", "at": [85, 15, 3.57, 5.71], "act": "click"},
+    {"step": 2, "img": "read-your-report-7"},
+    {"step": 3, "img": "read-your-report-8", "at": [89.64, 19.57, 3.21, 5.14], "act": "click"},
+    {"step": 3, "img": "read-your-report-9", "at": [71.52, 26.86, 21.25, 5.71], "act": "click"}
+  ]
+}

@@ -33,3 +33,9 @@ NODE_ENV=production HOSTNAME=127.0.0.1 PORT=3100 DATABASE_PATH=/var/lib/minimald
 ```
 
 Keep the database outside the release folder so that a new release does not replace it.
+
+## Animated guides
+
+`components/Walkthrough.tsx` plays recorded AMS screens from `public/guides/`. `lib/walkthroughs.json` says which
+screen belongs to which guide step (counted from 0) and where the pointer goes, in % of the screen. If you change the
+number or order of a guide's steps in the database, change that file too. A guide with a `video_url` shows the video instead.
