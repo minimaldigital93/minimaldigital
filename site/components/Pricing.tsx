@@ -26,6 +26,11 @@ export default function Pricing({ plans, amsUrl }: { plans: Plan[]; amsUrl: stri
           </a>
         ))}
       </div>
+      {/* Official logo from bakong.nbc.gov.kh. Do not redraw or recolour it. */}
+      <p className="khqr">
+        <img src="/khqr.svg" alt="KHQR" width={133} height={32} />
+        <span>Pay with KHQR from any Cambodian banking app that supports it.</span>
+      </p>
     </>
   );
 }
