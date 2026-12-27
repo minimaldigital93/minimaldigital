@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Footer, Header } from '@/components/Chrome';
+import { Header } from '@/components/Chrome';
 import Parts from '@/components/Parts';
 import Pricing from '@/components/Pricing';
 import { getGuides, getPlans, getSetting } from '@/lib/db';
@@ -44,7 +44,6 @@ export default async function Ams({ params }: Props) {
           <div className="parts"><Parts lang={lang} guides={getGuides(lang)} /></div>
         </section>
       </main>
-      <Footer lang={lang} />
     </>
   );
 }

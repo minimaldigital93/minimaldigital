@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Footer, Header } from '@/components/Chrome';
+import { Header } from '@/components/Chrome';
 import Parts from '@/components/Parts';
 import Walkthrough, { type Scene } from '@/components/Walkthrough';
 import { getGuide, getGuides } from '@/lib/db';
@@ -62,7 +62,6 @@ export default async function GuidePage({ params }: Props) {
           {next && <Link className="next" href={at(lang, `/ams/guides/${next.slug}`)}>{t.next}{next.title}</Link>}
         </main>
       </div>
-      <Footer lang={lang} />
     </>
   );
 }

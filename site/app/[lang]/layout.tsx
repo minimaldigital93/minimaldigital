@@ -7,6 +7,7 @@ import '@fontsource/noto-serif-khmer/400.css';
 import '../globals.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { Footer } from '@/components/Chrome';
 import { screen } from '@/lib/shots';
 import { langOf, textFor } from '@/lib/text';
 
@@ -25,9 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: '#e4e5e9' };
 
 export default async function Layout({ children, params }: Props) {
+  const lang = await langOf(params);
   return (
-    <html lang={await langOf(params)}>
-      <body>{children}</body>
+    <html lang={lang}>
+      <body>
+        {children}
+        <Footer lang={lang} />
+      </body>
     </html>
   );
 }

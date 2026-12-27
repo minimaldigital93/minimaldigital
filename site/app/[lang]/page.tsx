@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Footer, Header } from '@/components/Chrome';
+import { Header } from '@/components/Chrome';
 import Screens from '@/components/Screens';
 import { alternates, langOf, textFor } from '@/lib/text';
 
@@ -22,7 +22,6 @@ export default async function Home({ params }: Props) {
           <Screens lang={lang} names={t.screens} devices={t.devices} play={t.play} />
         </section>
       </main>
-      <Footer lang={lang} />
     </>
   );
 }

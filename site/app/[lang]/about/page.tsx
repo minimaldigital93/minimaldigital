@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Footer, Header } from '@/components/Chrome';
+import { Header } from '@/components/Chrome';
 import { alternates, at, langOf, textFor } from '@/lib/text';
 
 export const dynamic = 'force-dynamic';
@@ -25,7 +25,6 @@ export default async function About({ params }: Props) {
           <Link href={at(lang, '/ams')} className="next">{t.aboutLink}</Link>
         </div>
       </main>
-      <Footer lang={lang} />
     </>
   );
 }

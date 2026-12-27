@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Footer, Header } from '@/components/Chrome';
+import { Header } from '@/components/Chrome';
 import { screen } from '@/lib/shots';
 import { alternates, at, langOf, textFor } from '@/lib/text';
 
@@ -30,7 +30,6 @@ export default async function Products({ params }: Props) {
           <span className="peek"><img src={screen(lang, 'phone/dash.webp')} alt={t.phoneAlt} width={585} height={1266} /></span>
         </Link>
       </main>
-      <Footer lang={lang} />
     </>
   );
 }
