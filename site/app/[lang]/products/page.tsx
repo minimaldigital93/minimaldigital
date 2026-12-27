@@ -25,9 +25,15 @@ export default async function Products({ params }: Props) {
           <span>
             <span className="name">AMS</span>
             <span className="what">{t.amsWhat}</span>
+            <span className="solves">{t.amsSolves}</span>
+            <span className="for">{t.amsFor}</span>
             <span className="go">{t.viewAms}</span>
           </span>
-          <span className="peek"><img src={screen(lang, 'phone/dash.webp')} alt={t.phoneAlt} width={585} height={1266} /></span>
+          <span className="trio">
+            <img src={screen(lang, 'dash.jpg')} alt={t.trioAlt} width={1600} height={1000} />
+            <img src={screen(lang, 'tablet/dash.webp')} alt="" width={1025} height={1475} />
+            <img src={screen(lang, 'phone/dash.webp')} alt="" width={585} height={1266} />
+          </span>
         </Link>
       </main>
     </>

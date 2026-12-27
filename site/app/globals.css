@@ -56,15 +56,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .controls button:disabled { opacity: .35; cursor: default; background: none; }
 .controls .play { border-color: transparent; }
 
-.products { padding-top: clamp(24px, 4vw, 56px); }
+.products { padding-block: clamp(24px, 4vw, 56px) clamp(72px, 9vw, 120px); }
 .products h1 { margin-bottom: clamp(28px, 4vw, 48px); font-size: clamp(36px, 4.6vw, 56px); }
 .product { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 56px; border-top: 1px solid var(--line); padding-top: clamp(48px, 7vw, 88px); }
 .product > span { flex: 1 1 300px; min-width: 0; }
 .product .name { display: block; font: 400 clamp(56px, 8vw, 104px)/1 var(--display); }
 .product .what { display: block; margin-top: 16px; font-size: 22px; color: var(--muted); }
 .product .go { display: inline-block; margin-top: 28px; padding-bottom: 4px; border-bottom: 1px solid #765812; color: var(--gold-ink); font-weight: 500; }
-.product .peek { flex: 1 1 380px; display: flex; justify-content: center; align-items: flex-start; max-height: 520px; overflow: hidden; }
-.peek img { width: min(78%, 300px); height: auto; margin-top: 8px; border-radius: 26px 26px 0 0; box-shadow: 0 0 0 8px var(--ink); }
+.product .solves { display: block; margin-top: 24px; max-width: 460px; font-size: 20px; }
+.product .for { display: block; margin-top: 14px; color: var(--muted); }
+.product > .trio { flex: 1.7 1 480px; }
+/* One picture of three devices: the screen behind, tablet and phone in front. */
+.trio { position: relative; aspect-ratio: 100 / 74; }
+.trio img { position: absolute; height: auto; }
+.trio img:nth-child(1) { top: 0; left: 0; width: 92%; border-radius: 10px; box-shadow: 0 0 0 clamp(4px, .7vw, 8px) var(--ink), 0 40px 70px -28px rgb(26 27 30 / .45); }
+.trio img:nth-child(2) { right: 9%; bottom: 2%; width: 34%; border-radius: clamp(8px, 1.2vw, 16px); }
+.trio img:nth-child(3) { right: 0; bottom: 0; width: 17.5%; border-radius: clamp(8px, 1.4vw, 18px); }
+.trio img:nth-child(n + 2) { box-shadow: 0 0 0 clamp(3px, .5vw, 6px) var(--ink), 0 26px 44px -16px rgb(26 27 30 / .55); }
 
 .intro { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 56px; padding-block: clamp(24px, 4vw, 48px) clamp(56px, 8vw, 96px); }
 .intro > div { flex: 1 1 340px; min-width: 0; }
