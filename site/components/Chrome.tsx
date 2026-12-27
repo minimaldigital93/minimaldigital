@@ -1,16 +1,20 @@
 import Link from 'next/link';
 import { getSetting } from '@/lib/db';
+import { at, type Lang, textFor } from '@/lib/text';
 
-export function Header({ links }: { links: [string, string][] }) {
+/** `path` is the English address of the page, so the switch can open the same page in the other language. */
+export function Header({ lang, path, links }: { lang: Lang; path: string; links: [string, string][] }) {
+  const t = textFor(lang);
   const contact = ['contact_email', 'contact_phone', 'telegram_url'].some((k) => getSetting(k));
   return (
     <header className="wrap top">
-      <Link href="/" className="brand">minimaldigital</Link>
+      <Link href={at(lang, '/')} className="brand">minimaldigital</Link>
       <nav aria-label="Main">
         {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-        <Link href="/about">About</Link>
-        {contact && <a href="#contact">Contact</a>}
+        <Link href={at(lang, '/about')}>{t.about}</Link>
+        {contact && <a href="#contact">{t.contact}</a>}
       </nav>
+      {lang === 'km' ? <a className="lang" href={path} hrefLang="en" lang="en">English</a> : <a className="lang" href={at('km', path)} hrefLang="km" lang="km">ខ្មែរ</a>}
     </header>
   );
 }
@@ -20,7 +24,8 @@ const spaced = (phone: string) => phone.replace(/^(\d{3})(\d{3})(\d{3,4})$/, '$1
 const dial = (phone: string) => phone.replace(/[^\d+]/g, '').replace(/^0/, '+855');
 const handle = (url: string) => '@' + url.replace(/\/+$/, '').split('/').pop();
 
-export function Footer() {
+export function Footer({ lang }: { lang: Lang }) {
+  const t = textFor(lang);
   const email = getSetting('contact_email');
   const phone = getSetting('contact_phone');
   const telegram = getSetting('telegram_url');
@@ -29,13 +34,13 @@ export function Footer() {
       <div className="wrap">
         <p className="brand">minimaldigital</p>
         <dl>
-          {email && <div><dt>Email:</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
-          {phone && <div><dt>Phone:</dt><dd><a href={`tel:${dial(phone)}`}>{spaced(phone)}</a></dd></div>}
-          {telegram && <div><dt>Telegram:</dt><dd><a href={telegram}>{handle(telegram)}</a></dd></div>}
+          {email && <div><dt>{t.email}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
+          {phone && <div><dt>{t.phone}</dt><dd><a href={`tel:${dial(phone)}`}>{spaced(phone)}</a></dd></div>}
+          {telegram && <div><dt>{t.telegram}</dt><dd><a href={telegram}>{handle(telegram)}</a></dd></div>}
         </dl>
         <div className="small">
           <span>© {new Date().getFullYear()} minimaldigital</span>
-          <span>Phnom Penh, Cambodia</span>
+          <span>{t.place}</span>
         </div>
       </div>
     </footer>

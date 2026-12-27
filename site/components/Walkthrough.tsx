@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { Text } from '@/lib/text';
 
 // One recorded AMS screen. `at` is the control to point to: left, top, width, height, in % of the screen.
 export type Scene = { step: number; img: string; at?: number[]; act?: string };
@@ -17,7 +18,7 @@ function camera(at: number[] | undefined, zoom: number) {
   return `translate(${shift(at[0] + at[2] / 2)}%, ${shift(at[1] + at[3] / 2)}%) scale(${zoom})`;
 }
 
-export default function Walkthrough({ title, steps, scenes }: { title: string; steps: string[]; scenes: Scene[] }) {
+export default function Walkthrough({ title, steps, scenes, t }: { title: string; steps: string[]; scenes: Scene[]; t: Text['play'] }) {
   const [{ now, before }, setPlace] = useState({ now: 0, before: 0 });
   const [playing, setPlaying] = useState(false);
   const [zoom, setZoom] = useState(1.3);
@@ -55,12 +56,12 @@ export default function Walkthrough({ title, steps, scenes }: { title: string; s
 
   // While a screen has nothing to point to, the pointer rests where it was.
   const at = scene.at ?? scenes.slice(0, now).findLast((s) => s.at)?.at ?? [50, 50, 0, 0];
-  const label = playing ? 'Pause' : now === last ? 'Play again' : 'Play';
+  const label = playing ? t.pause : now === last ? t.again : t.play;
 
   return (
     <div className="walk">
       <div className="demo">
-        <div className="frame" ref={frame} role="img" aria-label={`Animated example: ${title}`}>
+        <div className="frame" ref={frame} role="img" aria-label={t.example + title}>
           <div className="camera" style={{ transform: camera(scene.at, zoom) }}>
             {scenes.map((s, i) => Math.abs(i - now) <= 1 || i === before ? (
               <img key={s.img} src={`/guides/${s.img}.webp`} alt="" width={1400} height={875} className={i === now ? 'now' : i === before ? 'before' : ''} />

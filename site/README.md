@@ -39,3 +39,11 @@ Keep the database outside the release folder so that a new release does not repl
 `components/Walkthrough.tsx` plays recorded AMS screens from `public/guides/`. `lib/walkthroughs.json` says which
 screen belongs to which guide step (counted from 0) and where the pointer goes, in % of the screen. If you change the
 number or order of a guide's steps in the database, change that file too. A guide with a `video_url` shows the video instead.
+
+## Languages
+
+English pages have no prefix (`/ams`); Khmer pages sit under `/km` (`/km/ams`). `next.config.ts` maps the addresses, pages live in `app/[lang]`.
+
+- Fixed words: `lib/text.ts`, both languages side by side.
+- Guide text: `guides` table, Khmer in `title_km`, `intro_km`, `steps_km`. Older databases get these columns on start, filled from `lib/seed.ts`.
+- Khmer AMS pictures: `public/screens/km`, `public/guides/km`, pointer positions in `lib/walkthroughs.km.json`.

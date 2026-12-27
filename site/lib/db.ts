@@ -1,7 +1,8 @@
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { guides, plans, settings } from './seed';
+import { guides, guidesKm, plans, settings } from './seed';
+import type { Lang } from './text';
 
 export type Plan = { slug: string; name: string; rooms: number; monthly: number; yearly: number };
 export type Guide = { slug: string; title: string; intro: string; steps: string[]; videoUrl: string | null };
@@ -35,9 +36,14 @@ function open(): DatabaseSync {
     plans.forEach((p, i) => q.run(p.slug, p.name, p.rooms, p.monthly, p.yearly, i));
   }
   if (!d.prepare('SELECT 1 FROM guides').get()) {
-    const q = d.prepare('INSERT OR IGNORE INTO guides VALUES (?, ?, ?, ?, NULL, ?)');
+    const q = d.prepare('INSERT OR IGNORE INTO guides (slug, title, intro, steps, position) VALUES (?, ?, ?, ?, ?)');
     guides.forEach((g, i) => q.run(g.slug, g.title, g.intro, g.steps.join('\n'), i));
   }
+  // Khmer guide text was added later: older databases get the columns, and only empty ones are filled.
+  const has = new Set(d.prepare('PRAGMA table_info(guides)').all().map((c) => c.name));
+  for (const c of ['title_km', 'intro_km', 'steps_km']) if (!has.has(c)) d.exec(`ALTER TABLE guides ADD COLUMN ${c} TEXT`);
+  const k = d.prepare('UPDATE guides SET title_km = ?, intro_km = ?, steps_km = ? WHERE slug = ? AND title_km IS NULL');
+  for (const [slug, g] of Object.entries(guidesKm)) k.run(g.title, g.intro, g.steps.join('\n'), slug);
   return (db = d);
 }
 
@@ -53,17 +59,18 @@ export function getPlans(): Plan[] {
   }));
 }
 
-const toGuide = (r: Record<string, unknown>): Guide => ({
-  slug: String(r.slug), title: String(r.title), intro: String(r.intro),
-  steps: String(r.steps).split('\n').filter(Boolean),
+// A guide without Khmer text is shown in English.
+const toGuide = (r: Record<string, unknown>, lang: Lang): Guide => ({
+  slug: String(r.slug), title: String((lang === 'km' && r.title_km) || r.title), intro: String((lang === 'km' && r.intro_km) || r.intro),
+  steps: String((lang === 'km' && r.steps_km) || r.steps).split('\n').filter(Boolean),
   videoUrl: r.video_url ? String(r.video_url) : null,
 });
 
-export function getGuides(): Guide[] {
-  return open().prepare('SELECT * FROM guides ORDER BY position').all().map(toGuide);
+export function getGuides(lang: Lang): Guide[] {
+  return open().prepare('SELECT * FROM guides ORDER BY position').all().map((r) => toGuide(r, lang));
 }
 
-export function getGuide(slug: string): Guide | undefined {
+export function getGuide(slug: string, lang: Lang): Guide | undefined {
   const row = open().prepare('SELECT * FROM guides WHERE slug = ?').get(slug);
-  return row && toGuide(row);
+  return row && toGuide(row, lang);
 }

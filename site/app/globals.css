@@ -1,7 +1,7 @@
-:root { --ground: #e4e5e9; --ink: #1a1b1e; --muted: #505259; --line: #a9abb2; --gold: #d0ac5a; --gold-ink: #6c500f; --display: 'Tenor Sans', 'Optima', sans-serif; }
+:root { --ground: #e4e5e9; --ink: #1a1b1e; --muted: #505259; --line: #a9abb2; --gold: #d0ac5a; --gold-ink: #6c500f; --display: 'Tenor Sans', 'Noto Serif Khmer', 'Optima', serif; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.5 Jost, 'Century Gothic', sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.5 Jost, 'Noto Sans Khmer', 'Century Gothic', sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--gold-ink); }
 :focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 4px; }
@@ -15,7 +15,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 24px; }
 .brand { font-family: var(--display); font-size: 21px; padding: 7px 0; }
-.top nav { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 5vw, 32px); }
+.top nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 5vw, 32px); }
+.top .lang { padding: 9px 0 9px clamp(14px, 5vw, 32px); border-left: 1px solid var(--line); font-size: 17px; }
+@media (max-width: 640px) { .top nav { order: 3; flex: 1 0 100%; margin: 0; } .top .lang { border: 0; } }
 .top nav a { padding: 9px 0; }
 
 .hero { padding: clamp(20px, 3vw, 40px) 0 clamp(64px, 8vw, 112px); overflow: hidden; }
@@ -119,5 +121,15 @@ footer dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 footer dd a { display: block; padding: 6px 0; }
 footer dd a:hover { color: #f0dba6; }
 footer .small { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding-top: 24px; border-top: 1px solid #36383e; font-size: 16px; color: #b9bbc1; }
+
+/* Khmer stacks signs above and below the line, so it needs more height and a little less size. */
+:lang(km) body { line-height: 1.75; }
+:lang(km) :is(h1, h2) { line-height: 1.6; text-wrap: wrap; }
+:lang(km) .hero h1 { font-size: clamp(30px, 4.6vw, 56px); }
+:lang(km) .about h1 { font-size: clamp(32px, 4.2vw, 52px); }
+:lang(km) .guide h1 { font-size: clamp(30px, 3.8vw, 46px); }
+:lang(km) :is(h2, .list .n) { line-height: 1.6; }
+:lang(km) .list .n { font-size: 22px; }
+:lang(km) footer dt { flex-basis: 4.7em; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
