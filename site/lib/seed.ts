@@ -38,7 +38,7 @@ export const guides = [
   {
     slug: 'move-a-tenant-in', title: 'Move a tenant in', intro: 'Give a free room to a new tenant.',
     steps: [
-      'Open Floors And Rooms, open a floor and press the green icon beside a free room.',
+      'Open Floors And Rooms, open a floor and press the green + beside a free room.',
       'Enter the tenant’s name and phone number. A photo and ID are optional.',
       'Set the move-in date, the deposit and the contract term.',
       'Press Assign Tenant.',
@@ -51,7 +51,7 @@ export const guides = [
       'Press Overdue to see who has not paid, then open a floor to find the tenant.',
       'Press + to add charges such as water and electricity.',
       'Press the green icon, check the amount and press Confirm Payment.',
-      'Press the purple icon to see or print the receipt.',
+      'Press the receipt icon to see or print the receipt.',
     ],
   },
   {
@@ -59,7 +59,7 @@ export const guides = [
     steps: [
       'Open Revenue & Expense to see income, expenses and net profit for the month.',
       'Use the arrows to move between months.',
-      'Press the blue icon to open Reports & Exports.',
+      'Press the chart icon to open Reports & Exports.',
       'Press the download button, then choose the PDF or print.',
     ],
   },

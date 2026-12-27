@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const screens = [
   { name: 'Income', src: '/screens/rev.jpg', alt: 'AMS income and expense breakdown for the month' },
-  { name: 'Dashboard', src: '/screens/dash.jpg', alt: 'AMS dashboard with revenue, expense, profit and who has paid' },
+  { name: 'Dashboard', src: '/screens/dash.jpg', alt: 'AMS dashboard with who has paid, income, expense and profit' },
   { name: 'Calendar', src: '/screens/cal.jpg', alt: 'AMS calendar showing money in and out by day' },
   { name: 'Tenants', src: '/screens/tenants.jpg', alt: 'AMS tenant list grouped by floor' },
 ];
