@@ -19,6 +19,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .top .lang { padding: 9px 0 9px clamp(14px, 5vw, 32px); border-left: 1px solid var(--line); font-size: 17px; }
 @media (max-width: 640px) { .top nav { order: 3; flex: 1 0 100%; margin: 0; } .top .lang { border: 0; } }
 .top nav a { padding: 9px 0; }
+.menu { position: relative; display: flex; }
+.sub { position: absolute; z-index: 20; top: 100%; left: -20px; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility .2s; }
+.top .sub a { display: block; min-width: 230px; padding: 14px 20px; border-radius: 12px; background: #f6f7f9; box-shadow: 0 24px 48px -20px rgb(26 27 30 / .4), 0 0 0 1px rgb(208 172 90 / .55); font: 400 21px/1.4 var(--display); }
+.sub small { display: block; margin-top: 2px; font: 16px/1.6 Jost, 'Noto Sans Khmer', sans-serif; color: var(--muted); }
+@media (hover: hover) { .menu:hover .sub { visibility: visible; opacity: 1; transform: none; } }
+.menu:has(:focus-visible) .sub { visibility: visible; opacity: 1; transform: none; }
+@media (max-width: 640px) { .top .section { display: none; } }
 
 .hero { padding: clamp(20px, 3vw, 40px) 0 clamp(64px, 8vw, 112px); overflow: hidden; }
 .hero h1 { padding: 0 28px; text-align: center; font-size: clamp(30px, 4.2vw, 50px); }
@@ -45,6 +52,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .controls button:disabled { opacity: .35; cursor: default; background: none; }
 .controls .play { border-color: transparent; }
 
+.products { padding-top: clamp(24px, 4vw, 56px); }
+.products h1 { margin-bottom: clamp(28px, 4vw, 48px); font-size: clamp(36px, 4.6vw, 56px); }
 .product { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 56px; border-top: 1px solid var(--line); padding-top: clamp(48px, 7vw, 88px); }
 .product > span { flex: 1 1 300px; min-width: 0; }
 .product .name { display: block; font: 400 clamp(56px, 8vw, 104px)/1 var(--display); }

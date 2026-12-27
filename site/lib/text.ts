@@ -4,7 +4,7 @@ export const langs = ['en', 'km'] as const;
 export type Lang = (typeof langs)[number];
 
 const en = {
-  about: 'About', contact: 'Contact', pricing: 'Pricing', guides: 'Guides', next: 'Next: ',
+  products: 'Products', about: 'About', contact: 'Contact', pricing: 'Pricing', guides: 'Guides', next: 'Next: ',
   email: 'Email:', phone: 'Phone:', telegram: 'Telegram:', place: 'Phnom Penh, Cambodia',
   siteDescription: 'Software, made simple. minimaldigital is the maker of AMS, apartment management software.',
   heroTitle: 'Software, made simple.', amsWhat: 'Apartment management', viewAms: 'View AMS',
@@ -14,6 +14,7 @@ const en = {
   amsLead: 'Apartment management, made simple.', buyAms: 'Buy AMS',
   incomeAlt: 'AMS revenue and expense page showing income, expenses and net profit', sample: 'Shown with sample data',
   does: ['Rooms and tenants', 'Bills and payments', 'Income and expenses', 'Khmer and English'],
+  productsDescription: 'Products by minimaldigital. AMS is apartment management software for rooms, tenants, bills and payments.',
   aboutTitle: 'A startup team from Cambodia.',
   aboutDescription: 'minimaldigital is a startup team from Cambodia, building simple software that solves many kinds of problems.',
   aboutText: ['We look for new ways to solve many kinds of problems, and turn them into software that is simple to use.', 'minimaldigital is the brand we are building together.'],
@@ -38,7 +39,7 @@ const en = {
 export type Text = typeof en;
 
 const km: Text = {
-  about: 'អំពីយើង', contact: 'ទំនាក់ទំនង', pricing: 'តម្លៃ', guides: 'របៀបប្រើ', next: 'បន្ទាប់៖ ',
+  products: 'ផលិតផល', about: 'អំពីយើង', contact: 'ទំនាក់ទំនង', pricing: 'តម្លៃ', guides: 'របៀបប្រើ', next: 'បន្ទាប់៖ ',
   email: 'អ៊ីមែល៖', phone: 'ទូរស័ព្ទ៖', telegram: 'តេឡេក្រាម៖', place: 'ភ្នំពេញ កម្ពុជា',
   siteDescription: 'កម្មវិធីងាយស្រួលប្រើ។ minimaldigital ជាអ្នកបង្កើត AMS កម្មវិធីគ្រប់គ្រងបន្ទប់ជួល។',
   heroTitle: 'កម្មវិធីងាយស្រួលប្រើ។', amsWhat: 'គ្រប់គ្រងបន្ទប់ជួល', viewAms: 'មើល AMS',
@@ -48,6 +49,7 @@ const km: Text = {
   amsLead: 'គ្រប់គ្រងបន្ទប់ជួលបានងាយស្រួល។', buyAms: 'ទិញ AMS',
   incomeAlt: 'ទំព័រចំណូល និងចំណាយរបស់ AMS បង្ហាញចំណូល ចំណាយ និងប្រាក់ចំណេញសុទ្ធ', sample: 'បង្ហាញដោយទិន្នន័យគំរូ',
   does: ['បន្ទប់ និងអ្នកជួល', 'វិក្កយបត្រ និងការទូទាត់', 'ចំណូល និងចំណាយ', 'ខ្មែរ និងអង់គ្លេស'],
+  productsDescription: 'ផលិតផលរបស់ minimaldigital។ AMS ជាកម្មវិធីគ្រប់គ្រងបន្ទប់ជួល អ្នកជួល វិក្កយបត្រ និងការទូទាត់។',
   aboutTitle: 'ក្រុមស្តាតអាប់មកពីកម្ពុជា។',
   aboutDescription: 'minimaldigital ជាក្រុមស្តាតអាប់មកពីកម្ពុជា ដែលបង្កើតកម្មវិធីងាយស្រួលប្រើ ដើម្បីដោះស្រាយបញ្ហាជាច្រើនប្រភេទ។',
   aboutText: ['យើងស្វែងរកវិធីថ្មីៗ ដើម្បីដោះស្រាយបញ្ហាជាច្រើនប្រភេទ ហើយបង្កើតជាកម្មវិធីដែលងាយស្រួលប្រើ។', 'minimaldigital ជាម៉ាកយីហោដែលយើងកំពុងកសាងរួមគ្នា។'],

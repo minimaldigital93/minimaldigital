@@ -20,7 +20,7 @@ export default async function Ams({ params }: Props) {
   const screens = lang === 'km' ? '/screens/km' : '/screens';
   return (
     <>
-      <Header lang={lang} path="/ams" links={[[t.pricing, '#pricing'], [t.guides, '#guides']]} />
+      <Header lang={lang} path="/ams" sections={[[t.pricing, '#pricing'], [t.guides, '#guides']]} />
       <main>
         <section className="wrap intro">
           <div>

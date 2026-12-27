@@ -2,15 +2,20 @@ import Link from 'next/link';
 import { getSetting } from '@/lib/db';
 import { at, type Lang, textFor } from '@/lib/text';
 
-/** `path` is the English address of the page, so the switch can open the same page in the other language. */
-export function Header({ lang, path, links }: { lang: Lang; path: string; links: [string, string][] }) {
+/** `path` is the English address of the page, so the switch can open the same page in the other language. `sections` are links within the page. */
+export function Header({ lang, path, sections = [] }: { lang: Lang; path: string; sections?: [string, string][] }) {
   const t = textFor(lang);
   const contact = ['contact_email', 'contact_phone', 'telegram_url'].some((k) => getSetting(k));
   return (
     <header className="wrap top">
       <Link href={at(lang, '/')} className="brand">minimaldigital</Link>
       <nav aria-label="Main">
-        {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+        {/* The menu opens on hover or keyboard focus. On touch screens the link opens the products page. */}
+        <span className="menu">
+          <Link href={at(lang, '/products')}>{t.products}</Link>
+          <span className="sub"><Link href={at(lang, '/ams')}>AMS<small>{t.amsWhat}</small></Link></span>
+        </span>
+        {sections.map(([label, href]) => <a key={href} href={href} className="section">{label}</a>)}
         <Link href={at(lang, '/about')}>{t.about}</Link>
         {contact && <a href="#contact">{t.contact}</a>}
       </nav>

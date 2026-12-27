@@ -37,7 +37,7 @@ export default async function GuidePage({ params }: Props) {
   const next = all[all.findIndex((g) => g.slug === slug) + 1];
   return (
     <>
-      <Header lang={lang} path={`/ams/guides/${slug}`} links={[['AMS', at(lang, '/ams')]]} />
+      <Header lang={lang} path={`/ams/guides/${slug}`} />
       <main className={scenes ? 'guide wide' : 'guide'}>
         <Link href={at(lang, '/ams#guides')} className="muted">{t.guides}</Link>
         <h1>{guide.title}</h1>

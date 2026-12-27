@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://minimaldigital.dev';
-  const paths = ['/', '/ams', '/about', ...getGuides('en').map((g) => `/ams/guides/${g.slug}`)];
+  const paths = ['/', '/products', '/ams', '/about', ...getGuides('en').map((g) => `/ams/guides/${g.slug}`)];
   return paths.flatMap((p) => {
     const languages = { en: base + p, km: base + at('km', p) };
     return Object.values(languages).map((url) => ({ url, alternates: { languages } }));

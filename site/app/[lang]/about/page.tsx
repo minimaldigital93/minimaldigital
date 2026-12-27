@@ -17,7 +17,7 @@ export default async function About({ params }: Props) {
   const t = textFor(lang);
   return (
     <>
-      <Header lang={lang} path="/about" links={[['AMS', at(lang, '/ams')]]} />
+      <Header lang={lang} path="/about" />
       <main className="wrap about">
         <h1>{t.aboutTitle}</h1>
         <div>
