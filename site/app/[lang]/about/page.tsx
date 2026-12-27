@@ -21,7 +21,7 @@ export default async function About({ params }: Props) {
       <main className="wrap about">
         <h1>{t.aboutTitle}</h1>
         <div>
-          {t.aboutText.map((p) => <p key={p}>{p}</p>)}
+          {t.aboutText.map(([heading, text]) => <section key={heading}><h2>{heading}</h2><p>{text}</p></section>)}
           <Link href={at(lang, '/ams')} className="next">{t.aboutLink}</Link>
         </div>
       </main>

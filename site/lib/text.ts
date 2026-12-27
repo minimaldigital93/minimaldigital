@@ -18,9 +18,13 @@ const en = {
   incomeAlt: 'AMS revenue and expense page showing income, expenses and net profit', sample: 'Shown with sample data',
   does: ['Rooms and tenants', 'Bills and payments', 'Income and expenses', 'Khmer and English'],
   productsDescription: 'Products by minimaldigital. AMS is apartment management software for rooms, tenants, bills and payments.',
-  aboutTitle: 'A startup team from Cambodia.',
-  aboutDescription: 'minimaldigital is a startup team from Cambodia, building simple software that solves many kinds of problems.',
-  aboutText: ['We look for new ways to solve many kinds of problems, and turn them into software that is simple to use.', 'minimaldigital is the brand we are building together.'],
+  aboutTitle: 'Creative systems for Cambodian business.',
+  aboutDescription: 'minimaldigital is a Cambodian team with experience in the private and public sectors, developing creative systems that support Cambodian businesses.',
+  aboutText: [
+    ['Founder and team', 'minimaldigital was established in Cambodia by its founder and a Cambodian team. Together they bring professional experience from both the private and the public sector.'],
+    ['Approach', 'Experience in both sectors informs our method. We first study how an organisation works, identify the problem to be solved, and then design a system that makes the work simpler.'],
+    ['Purpose', 'Our purpose is to develop creative systems that support Cambodian businesses. AMS, our apartment management software, puts this purpose into practice.'],
+  ],
   aboutLink: 'See AMS, our apartment app',
   price: {
     title: 'Pricing', period: 'Billing period', monthly: 'Monthly', yearly: 'Yearly', rooms: 'Up to {n} rooms',
@@ -56,9 +60,13 @@ const km: Text = {
   incomeAlt: 'ទំព័រចំណូល និងចំណាយរបស់ AMS បង្ហាញចំណូល ចំណាយ និងប្រាក់ចំណេញសុទ្ធ', sample: 'បង្ហាញដោយទិន្នន័យគំរូ',
   does: ['បន្ទប់ និងអ្នកជួល', 'វិក្កយបត្រ និងការទូទាត់', 'ចំណូល និងចំណាយ', 'ខ្មែរ និងអង់គ្លេស'],
   productsDescription: 'ផលិតផលរបស់ minimaldigital។ AMS ជាកម្មវិធីគ្រប់គ្រងបន្ទប់ជួល អ្នកជួល វិក្កយបត្រ និងការទូទាត់។',
-  aboutTitle: 'ក្រុមស្តាតអាប់មកពីកម្ពុជា។',
-  aboutDescription: 'minimaldigital ជាក្រុមស្តាតអាប់មកពីកម្ពុជា ដែលបង្កើតកម្មវិធីងាយស្រួលប្រើ ដើម្បីដោះស្រាយបញ្ហាជាច្រើនប្រភេទ។',
-  aboutText: ['យើងស្វែងរកវិធីថ្មីៗ ដើម្បីដោះស្រាយបញ្ហាជាច្រើនប្រភេទ ហើយបង្កើតជាកម្មវិធីដែលងាយស្រួលប្រើ។', 'minimaldigital ជាម៉ាកយីហោដែលយើងកំពុងកសាងរួមគ្នា។'],
+  aboutTitle: 'ប្រព័ន្ធប្រកបដោយភាពច្នៃប្រឌិត សម្រាប់អាជីវកម្មកម្ពុជា។',
+  aboutDescription: 'minimaldigital ជាក្រុមការងារកម្ពុជាដែលមានបទពិសោធន៍ទាំងក្នុងវិស័យឯកជន និងវិស័យសាធារណៈ ហើយអភិវឌ្ឍប្រព័ន្ធប្រកបដោយភាពច្នៃប្រឌិត ដើម្បីគាំទ្រអាជីវកម្មកម្ពុជា។',
+  aboutText: [
+    ['ស្ថាបនិក និងក្រុមការងារ', 'minimaldigital ត្រូវបានបង្កើតឡើងនៅកម្ពុជា ដោយស្ថាបនិក និងក្រុមការងារកម្ពុជា ដែលមានបទពិសោធន៍វិជ្ជាជីវៈទាំងក្នុងវិស័យឯកជន និងវិស័យសាធារណៈ។'],
+    ['វិធីសាស្ត្រ', 'បទពិសោធន៍ក្នុងវិស័យទាំងពីរ ជាមូលដ្ឋាននៃវិធីសាស្ត្ររបស់យើង។ យើងសិក្សាពីរបៀបដែលស្ថាប័នដំណើរការ កំណត់បញ្ហាដែលត្រូវដោះស្រាយ រួចរចនាប្រព័ន្ធដែលធ្វើឲ្យការងារកាន់តែងាយស្រួល។'],
+    ['គោលបំណង', 'គោលបំណងរបស់យើង គឺអភិវឌ្ឍប្រព័ន្ធប្រកបដោយភាពច្នៃប្រឌិត ដើម្បីគាំទ្រអាជីវកម្មកម្ពុជា។ AMS ជាកម្មវិធីគ្រប់គ្រងបន្ទប់ជួល ដែលអនុវត្តគោលបំណងនេះ។'],
+  ],
   aboutLink: 'មើល AMS កម្មវិធីគ្រប់គ្រងបន្ទប់ជួល',
   price: {
     title: 'តម្លៃ', period: 'រយៈពេលបង់ប្រាក់', monthly: 'ប្រចាំខែ', yearly: 'ប្រចាំឆ្នាំ', rooms: 'រហូតដល់ {n} បន្ទប់',
