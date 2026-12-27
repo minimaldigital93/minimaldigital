@@ -22,7 +22,8 @@ const en = {
     title: 'Pricing', period: 'Billing period', monthly: 'Monthly', yearly: 'Yearly', rooms: 'Up to {n} rooms',
     month: '{p} a month', year: '{p} a year', buy: 'Buy', khqr: 'Pay with KHQR from any Cambodian banking app that supports it.',
   },
-  play: { play: 'Play', pause: 'Pause', again: 'Play again', example: 'Animated example: ', previous: 'Previous screen', next: 'Next screen', screens: 'AMS screens' },
+  play: { play: 'Play', pause: 'Pause', again: 'Play again', example: 'Animated example: ', previous: 'Previous screen', next: 'Next screen', screens: 'AMS screens', device: 'Show AMS on' },
+  devices: { desktop: 'Desktop', tablet: 'Tablet', phone: 'Phone' },
   screens: {
     login: ['Sign in', 'AMS sign-in page with the Phnom Penh skyline'],
     dash: ['Dashboard', 'AMS dashboard with who has paid, income, expense and profit'],
@@ -55,7 +56,8 @@ const km: Text = {
     title: 'តម្លៃ', period: 'រយៈពេលបង់ប្រាក់', monthly: 'ប្រចាំខែ', yearly: 'ប្រចាំឆ្នាំ', rooms: 'រហូតដល់ {n} បន្ទប់',
     month: '{p} ក្នុងមួយខែ', year: '{p} ក្នុងមួយឆ្នាំ', buy: 'ទិញ', khqr: 'បង់ប្រាក់តាម KHQR ពីកម្មវិធីធនាគារនៅកម្ពុជាដែលគាំទ្រ KHQR។',
   },
-  play: { play: 'ចាក់', pause: 'ផ្អាក', again: 'ចាក់ម្តងទៀត', example: 'ឧទាហរណ៍មានចលនា៖ ', previous: 'អេក្រង់មុន', next: 'អេក្រង់បន្ទាប់', screens: 'អេក្រង់ AMS' },
+  play: { play: 'ចាក់', pause: 'ផ្អាក', again: 'ចាក់ម្តងទៀត', example: 'ឧទាហរណ៍មានចលនា៖ ', previous: 'អេក្រង់មុន', next: 'អេក្រង់បន្ទាប់', screens: 'អេក្រង់ AMS', device: 'បង្ហាញ AMS លើ' },
+  devices: { desktop: 'កុំព្យូទ័រ', tablet: 'ថេប្លេត', phone: 'ទូរស័ព្ទ' },
   screens: {
     login: ['ចូលគណនី', 'ទំព័រចូលគណនី AMS ជាមួយទេសភាពភ្នំពេញ'],
     dash: ['ផ្ទាំងគ្រប់គ្រង', 'ផ្ទាំងគ្រប់គ្រង AMS បង្ហាញអ្នកដែលបានបង់ ចំណូល ចំណាយ និងប្រាក់ចំណេញ'],

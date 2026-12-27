@@ -47,3 +47,7 @@ English pages have no prefix (`/ams`); Khmer pages sit under `/km` (`/km/ams`). 
 - Fixed words: `lib/text.ts`, both languages side by side.
 - Guide text: `guides` table, Khmer in `title_km`, `intro_km`, `steps_km`. Older databases get these columns on start, filled from `lib/seed.ts`.
 - Khmer AMS pictures: `public/screens/km`, `public/guides/km`, pointer positions in `lib/walkthroughs.km.json`.
+
+## Home page screens
+
+`components/Screens.tsx` shows the same eight AMS screens on Desktop, Tablet and Phone tabs. Pictures: `public/screens` (1600x1000 jpg), `public/screens/tablet` (1025x1475 webp) and `public/screens/phone` (585x1266 webp), each repeated under `public/screens/km` in Khmer.

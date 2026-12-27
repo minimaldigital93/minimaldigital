@@ -7,13 +7,22 @@ import type { Lang, Text } from '@/lib/text';
 const screens = ['login', 'dash', 'rooms', 'tenants', 'bills', 'rev', 'cal', 'report'] as const;
 const last = screens.length - 1;
 
-function pose(offset: number) {
+// Pictures of the same screens on each device. `spread` is how far the neighbours stand to the side, in % of the width.
+const devices = {
+  desktop: { dir: '', type: 'jpg', width: 1600, height: 1000, spread: 30, icon: 'M2.5 3.5h13v9h-13zM6.5 15.5h5M9 12.5v3' },
+  tablet: { dir: 'tablet/', type: 'webp', width: 1025, height: 1475, spread: 62, icon: 'M4 2h10v14H4zM8.25 13.5h1.5' },
+  phone: { dir: 'phone/', type: 'webp', width: 585, height: 1266, spread: 84, icon: 'M5.5 1.5h7v15h-7zM8.25 14h1.5' },
+} as const;
+type Device = keyof typeof devices;
+const deviceNames = Object.keys(devices) as Device[];
+
+function pose(offset: number, spread: number) {
   const far = Math.abs(offset);
   const side = Math.sign(offset);
   return {
     zIndex: 10 - far,
     opacity: far === 0 ? 1 : far === 1 ? 0.6 : 0,
-    transform: `translateX(${side * (far > 1 ? 44 : 30 * far)}%) translateZ(${-420 * far}px) rotateY(${-side * 16}deg)`,
+    transform: `translateX(${side * (far > 1 ? spread * 1.45 : spread * far)}%) translateZ(${-420 * far}px) rotateY(${-side * 16}deg)`,
   };
 }
 
@@ -21,9 +30,11 @@ const Icon = ({ d }: { d: string }) => (
   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={d} /></svg>
 );
 
-export default function Screens({ lang, names, play }: { lang: Lang; names: Text['screens']; play: Text['play'] }) {
+export default function Screens({ lang, names, devices: labels, play }: { lang: Lang; names: Text['screens']; devices: Text['devices']; play: Text['play'] }) {
   const [{ at, dir }, setPlace] = useState({ at: 0, dir: 1 });
   const [playing, setPlaying] = useState(true);
+  const [device, setDevice] = useState<Device>('desktop');
+  const { dir: folder, type, width, height, spread } = devices[device];
 
   useEffect(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,9 +65,16 @@ export default function Screens({ lang, names, play }: { lang: Lang; names: Text
 
   return (
     <div role="group" aria-roledescription="carousel" aria-label={play.screens}>
-      <div className="stage">
+      <div className="devices" role="group" aria-label={play.device} data-at={deviceNames.indexOf(device)}>
+        {deviceNames.map((d) => (
+          <button key={d} type="button" aria-pressed={d === device} onClick={() => setDevice(d)}>
+            <Icon d={devices[d].icon} />{labels[d]}
+          </button>
+        ))}
+      </div>
+      <div key={device} className={`stage ${device}`}>
         {screens.map((s, i) => (
-          <img key={s} src={`/screens/${lang === 'km' ? 'km/' : ''}${s}.jpg`} alt={names[s][1]} width={1600} height={1000} aria-hidden={i !== at} style={pose(i - at)} />
+          <img key={s} src={`/screens/${lang === 'km' ? 'km/' : ''}${folder}${s}.${type}`} alt={names[s][1]} width={width} height={height} aria-hidden={i !== at} style={pose(i - at, spread)} />
         ))}
       </div>
       <div className="controls">

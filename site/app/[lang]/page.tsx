@@ -20,7 +20,7 @@ export default async function Home({ params }: Props) {
       <main>
         <section className="hero">
           <h1>{t.heroTitle}</h1>
-          <Screens lang={lang} names={t.screens} play={t.play} />
+          <Screens lang={lang} names={t.screens} devices={t.devices} play={t.play} />
         </section>
         <section className="wrap" aria-label="AMS">
           <Link href={at(lang, '/ams')} className="product">
