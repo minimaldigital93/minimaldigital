@@ -1,12 +1,17 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
+// In the order an owner meets them, from signing in to the report.
 const screens = [
-  { name: 'Income', src: '/screens/rev.jpg', alt: 'AMS income and expense breakdown for the month' },
+  { name: 'Sign in', src: '/screens/login.jpg', alt: 'AMS sign-in page with the Phnom Penh skyline' },
   { name: 'Dashboard', src: '/screens/dash.jpg', alt: 'AMS dashboard with who has paid, income, expense and profit' },
-  { name: 'Calendar', src: '/screens/cal.jpg', alt: 'AMS calendar showing money in and out by day' },
+  { name: 'Rooms', src: '/screens/rooms.jpg', alt: 'AMS floors and rooms, showing which rooms are free' },
   { name: 'Tenants', src: '/screens/tenants.jpg', alt: 'AMS tenant list grouped by floor' },
+  { name: 'Payments', src: '/screens/bills.jpg', alt: 'AMS billing and payments for each tenant this month' },
+  { name: 'Income', src: '/screens/rev.jpg', alt: 'AMS income and expense breakdown for the month' },
+  { name: 'Calendar', src: '/screens/cal.jpg', alt: 'AMS calendar showing money in and out by day' },
+  { name: 'Reports', src: '/screens/report.jpg', alt: 'AMS financial report for the year' },
 ];
 const last = screens.length - 1;
 
@@ -25,9 +30,8 @@ const Icon = ({ d }: { d: string }) => (
 );
 
 export default function Screens() {
-  const [{ at, dir }, setPlace] = useState({ at: 1, dir: 1 });
+  const [{ at, dir }, setPlace] = useState({ at: 0, dir: 1 });
   const [playing, setPlaying] = useState(true);
-  const held = useRef(false);
 
   useEffect(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -41,13 +45,13 @@ export default function Screens() {
     if (!playing) return;
     // Walks to the last screen, then back again.
     const timer = setInterval(() => {
-      if (held.current || document.hidden) return;
+      if (document.hidden) return;
       setPlace((p) => {
         const turn = p.at + p.dir > last || p.at + p.dir < 0;
         const next = turn ? -p.dir : p.dir;
         return { at: p.at + next, dir: next };
       });
-    }, 3400);
+    }, 2800);
     return () => clearInterval(timer);
   }, [playing]);
 
@@ -57,8 +61,7 @@ export default function Screens() {
   };
 
   return (
-    <div role="group" aria-roledescription="carousel" aria-label="AMS screens"
-      onMouseEnter={() => { held.current = true; }} onMouseLeave={() => { held.current = false; }}>
+    <div role="group" aria-roledescription="carousel" aria-label="AMS screens">
       <div className="stage">
         {screens.map((s, i) => (
           <img key={s.src} src={s.src} alt={s.alt} width={1600} height={1000} aria-hidden={i !== at} style={pose(i - at)} />
