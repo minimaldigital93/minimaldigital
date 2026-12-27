@@ -23,7 +23,7 @@ export default function Pricing({ plans, amsUrl, t }: { plans: Plan[]; amsUrl: s
             <span className="n">{p.name}</span>
             <span className="muted">{t.rooms.replace('{n}', String(p.rooms))}</span>
             <span className="p">{(cycle === 'monthly' ? t.month : t.year).replace('{p}', () => usd(p[cycle]))}</span>
-            <span className="b">{t.buy}</span>
+            <span className="buy">{t.buy}</span>
           </a>
         ))}
       </div>

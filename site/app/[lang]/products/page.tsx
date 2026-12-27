@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Footer, Header } from '@/components/Chrome';
+import { screen } from '@/lib/shots';
 import { alternates, at, langOf, textFor } from '@/lib/text';
 
 export const dynamic = 'force-dynamic';
@@ -26,7 +27,7 @@ export default async function Products({ params }: Props) {
             <span className="what">{t.amsWhat}</span>
             <span className="go">{t.viewAms}</span>
           </span>
-          <span className="peek"><img src={`/screens/${lang === 'km' ? 'km/' : ''}phone.jpg`} alt={t.phoneAlt} width={585} height={1266} /></span>
+          <span className="peek"><img src={screen(lang, 'phone/dash.webp')} alt={t.phoneAlt} width={585} height={1266} /></span>
         </Link>
       </main>
       <Footer lang={lang} />

@@ -45,9 +45,15 @@ number or order of a guide's steps in the database, change that file too. A guid
 English pages have no prefix (`/ams`); Khmer pages sit under `/km` (`/km/ams`). `next.config.ts` maps the addresses, pages live in `app/[lang]`.
 
 - Fixed words: `lib/text.ts`, both languages side by side.
-- Guide text: `guides` table, Khmer in `title_km`, `intro_km`, `steps_km`. Older databases get these columns on start, filled from `lib/seed.ts`.
+- Guide text: both languages in `lib/seed.ts`. After a change, raise `guidesVersion` there; the next start writes the guides into the database again. `video_url` is kept.
 - Khmer AMS pictures: `public/screens/km`, `public/guides/km`, pointer positions in `lib/walkthroughs.km.json`.
 
 ## Home page screens
 
 `components/Screens.tsx` shows the same eight AMS screens on Desktop, Tablet and Phone tabs. Pictures: `public/screens` (1600x1000 jpg), `public/screens/tablet` (1025x1475 webp) and `public/screens/phone` (585x1266 webp), each repeated under `public/screens/km` in Khmer.
+
+## Guides
+
+Ten guides in four parts; `lib/parts.ts` sets the order. Each step is a title and a text. The two "save on your phone" guides use drawn phone menus around real AMS screens.
+
+AMS pictures get a `?v=` fingerprint (`next.config.ts`, `lib/shots.ts`), so a changed picture is never shown from an old browser copy. Always build their addresses with `shot()` or `screen()`.

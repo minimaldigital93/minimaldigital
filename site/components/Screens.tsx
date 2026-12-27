@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { screen } from '@/lib/shots';
 import type { Lang, Text } from '@/lib/text';
 
 // In the order an owner meets them, from signing in to the report.
@@ -74,7 +75,7 @@ export default function Screens({ lang, names, devices: labels, play }: { lang: 
       </div>
       <div key={device} className={`stage ${device}`}>
         {screens.map((s, i) => (
-          <img key={s} src={`/screens/${lang === 'km' ? 'km/' : ''}${folder}${s}.${type}`} alt={names[s][1]} width={width} height={height} aria-hidden={i !== at} style={pose(i - at, spread)} />
+          <img key={s} src={screen(lang, `${folder}${s}.${type}`)} alt={names[s][1]} width={width} height={height} aria-hidden={i !== at} style={pose(i - at, spread)} />
         ))}
       </div>
       <div className="controls">

@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { Step } from '@/lib/db';
+import { shot } from '@/lib/shots';
 import type { Text } from '@/lib/text';
 
 // One recorded AMS screen. `at` is the control to point to: left, top, width, height, in % of the screen.
@@ -18,7 +20,7 @@ function camera(at: number[] | undefined, zoom: number) {
   return `translate(${shift(at[0] + at[2] / 2)}%, ${shift(at[1] + at[3] / 2)}%) scale(${zoom})`;
 }
 
-export default function Walkthrough({ title, steps, scenes, t }: { title: string; steps: string[]; scenes: Scene[]; t: Text['play'] }) {
+export default function Walkthrough({ title, steps, scenes, t }: { title: string; steps: Step[]; scenes: Scene[]; t: Text['play'] }) {
   const [{ now, before }, setPlace] = useState({ now: 0, before: 0 });
   const [playing, setPlaying] = useState(false);
   const [zoom, setZoom] = useState(1.3);
@@ -64,7 +66,7 @@ export default function Walkthrough({ title, steps, scenes, t }: { title: string
         <div className="frame" ref={frame} role="img" aria-label={t.example + title}>
           <div className="camera" style={{ transform: camera(scene.at, zoom) }}>
             {scenes.map((s, i) => Math.abs(i - now) <= 1 || i === before ? (
-              <img key={s.img} src={`/guides/${s.img}.webp`} alt="" width={1400} height={875} className={i === now ? 'now' : i === before ? 'before' : ''} />
+              <img key={s.img} src={shot(`/guides/${s.img}.webp`)} alt="" width={1400} height={875} className={i === now ? 'now' : i === before ? 'before' : ''} />
             ) : null)}
             {scene.at && <span key={now} className={`ring ${scene.act}`} style={{ left: `${at[0]}%`, top: `${at[1]}%`, width: `${at[2]}%`, height: `${at[3]}%`, animationDelay: `${TRAVEL + (opens ? 500 : 0)}ms` }} />}
             <svg className="pointer" viewBox="0 0 24 24" aria-hidden="true" style={{ left: `${at[0] + at[2] / 2}%`, top: `${at[1] + at[3] / 2}%`, opacity: scene.at ? 1 : 0, transform: `scale(${1 / zoom})` }}>
@@ -72,7 +74,7 @@ export default function Walkthrough({ title, steps, scenes, t }: { title: string
             </svg>
           </div>
         </div>
-        <p className="caption" aria-hidden="true"><b>{scene.step + 1}</b>{steps[scene.step]}</p>
+        <p className="caption" aria-hidden="true"><b>{scene.step + 1}</b>{steps[scene.step].title}</p>
         <div className="bar">
           <button type="button" onClick={press}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={playing ? 'M6 4v10M12 4v10' : 'M6 3.5v11L14 9z'} /></svg>
@@ -81,10 +83,10 @@ export default function Walkthrough({ title, steps, scenes, t }: { title: string
           <span className="track"><i style={{ width: `${((now + 1) / scenes.length) * 100}%` }} /></span>
         </div>
       </div>
-      <ol>
+      <ol className="steps">
         {steps.map((s, i) => (
-          <li key={s} className={i === scene.step ? 'on' : undefined} aria-current={i === scene.step ? 'step' : undefined}>
-            {scenesOf(scenes, i) < 0 ? s : <button type="button" onClick={() => go(scenesOf(scenes, i))}>{s}</button>}
+          <li key={s.title} className={i === scene.step ? 'on' : undefined} aria-current={i === scene.step ? 'step' : undefined}>
+            <button type="button" onClick={() => go(scenesOf(scenes, i))}><strong>{s.title}</strong>{s.text}</button>
           </li>
         ))}
       </ol>

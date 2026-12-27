@@ -7,6 +7,7 @@ import '@fontsource/noto-serif-khmer/400.css';
 import '../globals.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { screen } from '@/lib/shots';
 import { langOf, textFor } from '@/lib/text';
 
 type Props = { children: ReactNode; params: Promise<{ lang: string }> };
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     metadataBase: new URL('https://minimaldigital.dev'),
     title: { default: 'minimaldigital', template: '%s | minimaldigital' },
     description: textFor(lang).siteDescription,
-    openGraph: { siteName: 'minimaldigital', type: 'website', locale: lang === 'km' ? 'km_KH' : 'en_US', images: [lang === 'km' ? '/screens/km/dash.jpg' : '/screens/dash.jpg'] },
+    openGraph: { siteName: 'minimaldigital', type: 'website', locale: lang === 'km' ? 'km_KH' : 'en_US', images: [screen(lang, 'dash.jpg')] },
   };
 }
 

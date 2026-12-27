@@ -1,11 +1,12 @@
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { guides, guidesKm, plans, settings } from './seed';
+import { guides, guidesVersion, plans, settings } from './seed';
 import type { Lang } from './text';
 
 export type Plan = { slug: string; name: string; rooms: number; monthly: number; yearly: number };
-export type Guide = { slug: string; title: string; intro: string; steps: string[]; videoUrl: string | null };
+export type Step = { title: string; text: string };
+export type Guide = { slug: string; title: string; intro: string; steps: Step[]; videoUrl: string | null };
 
 let db: DatabaseSync | undefined;
 
@@ -24,7 +25,7 @@ function open(): DatabaseSync {
     );
     CREATE TABLE IF NOT EXISTS guides (
       slug TEXT PRIMARY KEY, title TEXT NOT NULL, intro TEXT NOT NULL,
-      steps TEXT NOT NULL, -- one step per line
+      steps TEXT NOT NULL, -- one step per line: title | text
       video_url TEXT, position INTEGER NOT NULL
     );
   `);
@@ -35,15 +36,20 @@ function open(): DatabaseSync {
     const q = d.prepare('INSERT OR IGNORE INTO plans VALUES (?, ?, ?, ?, ?, ?)');
     plans.forEach((p, i) => q.run(p.slug, p.name, p.rooms, p.monthly, p.yearly, i));
   }
-  if (!d.prepare('SELECT 1 FROM guides').get()) {
-    const q = d.prepare('INSERT OR IGNORE INTO guides (slug, title, intro, steps, position) VALUES (?, ?, ?, ?, ?)');
-    guides.forEach((g, i) => q.run(g.slug, g.title, g.intro, g.steps.join('\n'), i));
-  }
-  // Khmer guide text was added later: older databases get the columns, and only empty ones are filled.
+  // Older databases do not have the Khmer columns.
   const has = new Set(d.prepare('PRAGMA table_info(guides)').all().map((c) => c.name));
   for (const c of ['title_km', 'intro_km', 'steps_km']) if (!has.has(c)) d.exec(`ALTER TABLE guides ADD COLUMN ${c} TEXT`);
-  const k = d.prepare('UPDATE guides SET title_km = ?, intro_km = ?, steps_km = ? WHERE slug = ? AND title_km IS NULL');
-  for (const [slug, g] of Object.entries(guidesKm)) k.run(g.title, g.intro, g.steps.join('\n'), slug);
+  if (Number(d.prepare('PRAGMA user_version').get()?.user_version) < guidesVersion) {
+    const q = d.prepare(`
+      INSERT INTO guides (slug, title, intro, steps, title_km, intro_km, steps_km, position) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT (slug) DO UPDATE SET title = excluded.title, intro = excluded.intro, steps = excluded.steps,
+        title_km = excluded.title_km, intro_km = excluded.intro_km, steps_km = excluded.steps_km, position = excluded.position
+    `);
+    const lines = (steps: [string, string][]) => steps.map((s) => s.join(' | ')).join('\n');
+    d.exec('BEGIN IMMEDIATE');
+    guides.forEach(({ slug, en, km }, i) => q.run(slug, en.title, en.intro, lines(en.steps), km.title, km.intro, lines(km.steps), i));
+    d.exec(`PRAGMA user_version = ${guidesVersion}; COMMIT`);
+  }
   return (db = d);
 }
 
@@ -62,7 +68,10 @@ export function getPlans(): Plan[] {
 // A guide without Khmer text is shown in English.
 const toGuide = (r: Record<string, unknown>, lang: Lang): Guide => ({
   slug: String(r.slug), title: String((lang === 'km' && r.title_km) || r.title), intro: String((lang === 'km' && r.intro_km) || r.intro),
-  steps: String((lang === 'km' && r.steps_km) || r.steps).split('\n').filter(Boolean),
+  steps: String((lang === 'km' && r.steps_km) || r.steps).split('\n').filter(Boolean).map((line) => {
+    const [title, text = ''] = line.split(' | ');
+    return { title, text };
+  }),
   videoUrl: r.video_url ? String(r.video_url) : null,
 });
 
