@@ -6,7 +6,7 @@ export type Lang = (typeof langs)[number];
 const en = {
   products: 'Products', about: 'About', contact: 'Contact', pricing: 'Pricing', guides: 'Guides', guidesLead: 'From registering to a tenant moving out, one part at a time.', partOf: 'Part {n} of {all}', next: 'Next: ',
   parts: { start: 'Start', setup: 'Set up', monthly: 'Every month', leave: 'When a tenant leaves' },
-  email: 'Email:', phone: 'Phone:', telegram: 'Telegram:', place: 'Phnom Penh, Cambodia',
+  name: 'Name:', phone: 'Phone:', telegram: 'Telegram:', email: 'Email:', place: 'Phnom Penh, Cambodia',
   siteDescription: 'Software, made simple. minimaldigital is the maker of AMS, apartment management software.',
   heroTitle: 'Software, made simple.', amsWhat: 'Apartment management', viewAms: 'View AMS',
   amsSolves: 'Rent kept in notebooks and chats is easy to lose track of. AMS keeps every room, tenant, bill and payment in one place, so you always know who has paid and what you earned.',
@@ -48,7 +48,7 @@ export type Text = typeof en;
 const km: Text = {
   products: 'ផលិតផល', about: 'អំពីយើង', contact: 'ទំនាក់ទំនង', pricing: 'តម្លៃ', guides: 'របៀបប្រើ', guidesLead: 'ពីការចុះឈ្មោះ រហូតដល់អ្នកជួលចាកចេញ ម្តងមួយផ្នែក។', partOf: 'ផ្នែកទី {n} នៃ {all}', next: 'បន្ទាប់៖ ',
   parts: { start: 'ចាប់ផ្តើម', setup: 'រៀបចំ', monthly: 'រៀងរាល់ខែ', leave: 'ពេលអ្នកជួលចាកចេញ' },
-  email: 'អ៊ីមែល៖', phone: 'ទូរស័ព្ទ៖', telegram: 'តេឡេក្រាម៖', place: 'ភ្នំពេញ កម្ពុជា',
+  name: 'ឈ្មោះ៖', phone: 'ទូរស័ព្ទ៖', telegram: 'តេឡេក្រាម៖', email: 'អ៊ីមែល៖', place: 'ភ្នំពេញ កម្ពុជា',
   siteDescription: 'កម្មវិធីងាយស្រួលប្រើ។ minimaldigital ជាអ្នកបង្កើត AMS កម្មវិធីគ្រប់គ្រងបន្ទប់ជួល។',
   heroTitle: 'កម្មវិធីងាយស្រួលប្រើ។', amsWhat: 'គ្រប់គ្រងបន្ទប់ជួល', viewAms: 'មើល AMS',
   amsSolves: 'ការកត់ត្រាថ្លៃជួលក្នុងសៀវភៅ និងសារ ងាយនឹងភ្លេច ឬច្រឡំ។ AMS រក្សាទុកបន្ទប់ អ្នកជួល វិក្កយបត្រ និងការទូទាត់ទាំងអស់នៅកន្លែងតែមួយ ដូច្នេះអ្នកដឹងជានិច្ចថាអ្នកណាបានបង់ និងចំណូលបានប៉ុន្មាន។',
@@ -60,12 +60,12 @@ const km: Text = {
   incomeAlt: 'ទំព័រចំណូល និងចំណាយរបស់ AMS បង្ហាញចំណូល ចំណាយ និងប្រាក់ចំណេញសុទ្ធ', sample: 'បង្ហាញដោយទិន្នន័យគំរូ',
   does: ['បន្ទប់ និងអ្នកជួល', 'វិក្កយបត្រ និងការទូទាត់', 'ចំណូល និងចំណាយ', 'ខ្មែរ និងអង់គ្លេស'],
   productsDescription: 'ផលិតផលរបស់ minimaldigital។ AMS ជាកម្មវិធីគ្រប់គ្រងបន្ទប់ជួល អ្នកជួល វិក្កយបត្រ និងការទូទាត់។',
-  aboutTitle: 'ប្រព័ន្ធប្រកបដោយភាពច្នៃប្រឌិត សម្រាប់អាជីវកម្មកម្ពុជា។',
+  aboutTitle: 'ប្រព័ន្ធប្រកបដោយភាពច្នៃ⁠ប្រឌិត សម្រាប់អាជីវ⁠កម្មកម្ពុជា។',
   aboutDescription: 'minimaldigital ជាក្រុមការងារកម្ពុជាដែលមានបទពិសោធន៍ទាំងក្នុងវិស័យឯកជន និងវិស័យសាធារណៈ ហើយអភិវឌ្ឍប្រព័ន្ធប្រកបដោយភាពច្នៃប្រឌិត ដើម្បីគាំទ្រអាជីវកម្មកម្ពុជា។',
   aboutText: [
     ['ស្ថាបនិក និងក្រុមការងារ', 'minimaldigital ត្រូវបានបង្កើតឡើងនៅកម្ពុជា ដោយស្ថាបនិក និងក្រុមការងារកម្ពុជា ដែលមានបទពិសោធន៍វិជ្ជាជីវៈទាំងក្នុងវិស័យឯកជន និងវិស័យសាធារណៈ។'],
     ['វិធីសាស្ត្រ', 'បទពិសោធន៍ក្នុងវិស័យទាំងពីរ ជាមូលដ្ឋាននៃវិធីសាស្ត្ររបស់យើង។ យើងសិក្សាពីរបៀបដែលស្ថាប័នដំណើរការ កំណត់បញ្ហាដែលត្រូវដោះស្រាយ រួចរចនាប្រព័ន្ធដែលធ្វើឲ្យការងារកាន់តែងាយស្រួល។'],
-    ['គោលបំណង', 'គោលបំណងរបស់យើង គឺអភិវឌ្ឍប្រព័ន្ធប្រកបដោយភាពច្នៃប្រឌិត ដើម្បីគាំទ្រអាជីវកម្មកម្ពុជា។ AMS ជាកម្មវិធីគ្រប់គ្រងបន្ទប់ជួល ដែលអនុវត្តគោលបំណងនេះ។'],
+    ['គោលបំណង', 'គោលបំណងរបស់យើង គឺអភិវឌ្ឍប្រព័ន្ធប្រកបដោយភាពច្នៃ⁠ប្រឌិត ដើម្បីគាំទ្រអាជីវ⁠កម្មកម្ពុជា។ AMS ជាកម្មវិធីគ្រប់គ្រងបន្ទប់ជួល ដែលអនុវត្តគោលបំណងនេះ។'],
   ],
   aboutLink: 'មើល AMS កម្មវិធីគ្រប់គ្រងបន្ទប់ជួល',
   price: {

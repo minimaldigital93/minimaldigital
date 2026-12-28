@@ -39,9 +39,10 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="wrap">
         <p className="brand">minimaldigital</p>
         <dl>
-          {email && <div><dt>{t.email}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
+          <div><dt>{t.name}</dt><dd>Minimaldigital Team</dd></div>
           {phone && <div><dt>{t.phone}</dt><dd><a href={`tel:${dial(phone)}`}>{spaced(phone)}</a></dd></div>}
           {telegram && <div><dt>{t.telegram}</dt><dd><a href={telegram}>{handle(telegram)}</a></dd></div>}
+          {email && <div><dt>{t.email}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
         </dl>
         <div className="small">
           <span>© {new Date().getFullYear()} minimaldigital</span>
