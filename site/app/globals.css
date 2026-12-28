@@ -19,8 +19,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 24px; }
 .brand { font-family: var(--display); }
-/* Safari takes the shape from the whole file, not from the cropped part, so the shape is set here. */
-.logo img { width: clamp(156px, 16vw, 196px); height: auto; aspect-ratio: 1860 / 480; }
+.logo img { width: clamp(68px, 7vw, 84px); height: auto; }
 .top nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 5vw, 32px); }
 .top .lang { padding: 9px 0 9px clamp(14px, 5vw, 32px); border-left: 1px solid var(--line); font-size: 17px; }
 @media (max-width: 640px) { .top nav { order: 3; flex: 1 0 100%; margin: 0; } .top .lang { border: 0; } }
