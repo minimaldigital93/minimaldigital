@@ -30,9 +30,7 @@ export default async function Ams({ params }: Props) {
           </div>
           <div className="phone"><img src={screen(lang, 'phone/dash.webp')} alt={t.phoneAlt} width={585} height={1266} /></div>
         </section>
-        <section className="wrap screen" aria-label="AMS">
-          <img src={screen(lang, 'rev.jpg')} alt={t.incomeAlt} width={1600} height={1000} />
-          <p className="muted">{t.sample}</p>
+        <section className="wrap" aria-label="AMS">
           <ul className="does">{t.does.map((d) => <li key={d}>{d}</li>)}</ul>
         </section>
         <section id="pricing" className="wrap block">
