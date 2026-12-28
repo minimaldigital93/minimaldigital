@@ -19,7 +19,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 24px; }
 .brand { font-family: var(--display); }
-.logo img { width: clamp(68px, 7vw, 84px); height: auto; }
+.logo { display: flex; align-items: center; gap: clamp(10px, 1.2vw, 16px); font-size: clamp(19px, 2vw, 25px); }
+.logo img { width: clamp(60px, 7vw, 84px); height: auto; }
 .top nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 5vw, 32px); }
 .top .lang { padding: 9px 0 9px clamp(14px, 5vw, 32px); border-left: 1px solid var(--line); font-size: 17px; }
 @media (max-width: 640px) { .top nav { order: 3; flex: 1 0 100%; margin: 0; } .top .lang { border: 0; } }
@@ -31,7 +32,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (hover: hover) { .menu:hover .sub { visibility: visible; opacity: 1; transform: none; } }
 .menu:has(:focus-visible) .sub { visibility: visible; opacity: 1; transform: none; }
 @media (min-width: 641px) and (max-width: 800px) { .top nav { column-gap: 20px; } .top .lang { padding-left: 20px; } }
-@media (max-width: 700px) { .top .section { display: none; } }
+@media (max-width: 743px) { .top .section { display: none; } }
+@media (max-width: 374px) { .top { column-gap: 8px; } .top .lang { padding-left: 0; } .logo { gap: 8px; font-size: 17px; } .logo img { width: 54px; } }
 
 .hero { padding: clamp(20px, 3vw, 40px) 0 clamp(64px, 8vw, 112px); overflow: hidden; }
 .hero h1 { padding: 0 28px; text-align: center; font-size: clamp(30px, 4.2vw, 50px); }

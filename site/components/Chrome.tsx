@@ -8,7 +8,7 @@ export function Header({ lang, path, sections = [] }: { lang: Lang; path: string
   const contact = ['contact_email', 'contact_phone', 'telegram_url'].some((k) => getSetting(k));
   return (
     <header className="wrap top">
-      <Link href={at(lang, '/')} className="logo"><img src="/logo-round.svg" alt="minimaldigital" width={84} height={84} /></Link>
+      <Link href={at(lang, '/')} className="brand logo"><img src="/logo-round.svg" alt="" width={84} height={84} />minimaldigital</Link>
       <nav aria-label="Main">
         {/* The menu opens on hover or keyboard focus. On touch screens the link opens the products page. */}
         <span className="menu">
