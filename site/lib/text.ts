@@ -6,7 +6,7 @@ export type Lang = (typeof langs)[number];
 const en = {
   products: 'Products', about: 'About', contact: 'Contact', pricing: 'Pricing', guides: 'Guides', guidesLead: 'From registering to a tenant moving out, one part at a time.', partOf: 'Part {n} of {all}', next: 'Next: ',
   parts: { start: 'Start', setup: 'Set up', monthly: 'Every month', leave: 'When a tenant leaves' },
-  name: 'Name:', phone: 'Phone:', telegram: 'Telegram:', email: 'Email:', place: 'Phnom Penh, Cambodia',
+  phone: 'Phone:', telegram: 'Telegram:', email: 'Email:', place: 'Phnom Penh, Cambodia',
   siteDescription: 'Software, made simple. minimaldigital is the maker of AMS, apartment management software.',
   heroTitle: 'Software, made simple.', amsWhat: 'Apartment management', viewAms: 'View AMS',
   amsSolves: 'Rent kept in notebooks and chats is easy to lose track of. AMS keeps every room, tenant, bill and payment in one place, so you always know who has paid and what you earned.',
@@ -48,7 +48,7 @@ export type Text = typeof en;
 const km: Text = {
   products: 'ផលិតផល', about: 'អំពីយើង', contact: 'ទំនាក់ទំនង', pricing: 'តម្លៃ', guides: 'របៀបប្រើ', guidesLead: 'ពីការចុះឈ្មោះ រហូតដល់អ្នកជួលចាកចេញ ម្តងមួយផ្នែក។', partOf: 'ផ្នែកទី {n} នៃ {all}', next: 'បន្ទាប់៖ ',
   parts: { start: 'ចាប់ផ្តើម', setup: 'រៀបចំ', monthly: 'រៀងរាល់ខែ', leave: 'ពេលអ្នកជួលចាកចេញ' },
-  name: 'ឈ្មោះ៖', phone: 'ទូរស័ព្ទ៖', telegram: 'តេឡេក្រាម៖', email: 'អ៊ីមែល៖', place: 'ភ្នំពេញ កម្ពុជា',
+  phone: 'ទូរស័ព្ទ៖', telegram: 'តេឡេក្រាម៖', email: 'អ៊ីមែល៖', place: 'ភ្នំពេញ កម្ពុជា',
   siteDescription: 'កម្មវិធីងាយស្រួលប្រើ។ minimaldigital ជាអ្នកបង្កើត AMS កម្មវិធីគ្រប់គ្រងបន្ទប់ជួល។',
   heroTitle: 'កម្មវិធីងាយស្រួលប្រើ។', amsWhat: 'គ្រប់គ្រងបន្ទប់ជួល', viewAms: 'មើល AMS',
   amsSolves: 'ការកត់ត្រាថ្លៃជួលក្នុងសៀវភៅ និងសារ ងាយនឹងភ្លេច ឬច្រឡំ។ AMS រក្សាទុកបន្ទប់ អ្នកជួល វិក្កយបត្រ និងការទូទាត់ទាំងអស់នៅកន្លែងតែមួយ ដូច្នេះអ្នកដឹងជានិច្ចថាអ្នកណាបានបង់ និងចំណូលបានប៉ុន្មាន។',

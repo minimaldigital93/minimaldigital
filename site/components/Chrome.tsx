@@ -24,7 +24,7 @@ export function Header({ lang, path, sections = [] }: { lang: Lang; path: string
   );
 }
 
-// 010552223 is shown as 010 552 223 and dialled as +85510552223.
+// 012345678 is shown as 012 345 678 and dialled as +85512345678. A number saved with spaces is shown as saved.
 const spaced = (phone: string) => phone.replace(/^(\d{3})(\d{3})(\d{3,4})$/, '$1 $2 $3');
 const dial = (phone: string) => phone.replace(/[^\d+]/g, '').replace(/^0/, '+855');
 const handle = (url: string) => '@' + url.replace(/\/+$/, '').split('/').pop();
@@ -39,7 +39,6 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="wrap">
         <p className="brand">minimaldigital</p>
         <dl>
-          <div><dt>{t.name}</dt><dd>Minimaldigital Team</dd></div>
           {phone && <div><dt>{t.phone}</dt><dd><a href={`tel:${dial(phone)}`}>{spaced(phone)}</a></dd></div>}
           {telegram && <div><dt>{t.telegram}</dt><dd><a href={telegram}>{handle(telegram)}</a></dd></div>}
           {email && <div><dt>{t.email}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}

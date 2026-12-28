@@ -174,21 +174,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .next { display: inline-block; margin-top: 40px; padding-bottom: 4px; border-bottom: 1px solid #765812; color: var(--gold-ink); font-weight: 500; }
 
 footer { background: var(--ink); color: var(--ground); }
-footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: clamp(44px, 5vw, 64px) 28px; }
-footer .brand { margin: 0; padding: 0; font-size: 26px; line-height: 1.3; color: #d9bb72; }
-/* The contact details share one row; a phone is too narrow, so there each gets its own line. */
-footer dl { display: flex; justify-content: space-between; gap: 0 12px; margin: 0; font-size: clamp(13px, 1.8vw, 18px); white-space: nowrap; }
+footer .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 28px clamp(16px, 12vw - 70px, 110px); padding-block: clamp(44px, 5vw, 64px) 28px; }
+footer .brand { margin: 0; padding: 0; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.3; color: #d9bb72; }
+/* The name and contact details share one row; a phone is too narrow, so there each gets its own line. */
+footer dl { display: flex; justify-content: space-between; gap: 0 12px; margin: 0; font-size: clamp(12.5px, 1.7vw, 18px); white-space: nowrap; }
 footer dl div { display: flex; align-items: baseline; gap: .4em; }
 footer dt { color: #b9bbc1; }
 footer dd { margin: 0; padding: 6px 0; }
 footer dd a { display: block; margin: -6px 0; padding: 6px 0; }
 @media (max-width: 739px) {
+  footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  footer .brand { font-size: 26px; }
   footer dl { display: block; font-size: clamp(14px, 4.5vw, 18px); }
   footer dl div { gap: .7em; }
   footer dt { flex: 0 0 4.4em; }
 }
 footer dd a:hover { color: #f0dba6; }
-footer .small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding-top: 24px; border-top: 1px solid #36383e; font-size: 16px; color: #b9bbc1; }
+footer .small { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding-top: 24px; border-top: 1px solid #36383e; font-size: 16px; color: #b9bbc1; }
 
 /* Khmer stacks signs above and below the line, so it needs more height and a little less size. */
 :lang(km) body { line-height: 1.75; }
