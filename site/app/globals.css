@@ -58,7 +58,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .controls button { width: 48px; height: 48px; padding: 0; border: 1px solid #8b8d94; border-radius: 50%; display: grid; place-items: center; transition: background .2s; }
 .controls button:hover { background: #d5d7dc; }
 .controls button:disabled { opacity: .35; cursor: default; background: none; }
-.controls .play { border-color: transparent; }
 
 .products { padding-block: clamp(24px, 4vw, 56px) clamp(72px, 9vw, 120px); }
 .products h1 { margin-bottom: clamp(28px, 4vw, 48px); font-size: clamp(36px, 4.6vw, 56px); }

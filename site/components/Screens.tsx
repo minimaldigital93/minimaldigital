@@ -59,6 +59,7 @@ export default function Screens({ lang, names, devices: labels, play }: { lang: 
     return () => clearInterval(timer);
   }, [playing]);
 
+  // Pressing an arrow also stops the pictures from moving by themselves.
   const go = (step: number) => {
     setPlaying(false);
     setPlace((p) => ({ at: Math.min(last, Math.max(0, p.at + step)), dir: step }));
@@ -82,9 +83,6 @@ export default function Screens({ lang, names, devices: labels, play }: { lang: 
         <button type="button" aria-label={play.previous} disabled={at === 0} onClick={() => go(-1)}><Icon d="M11 3.5 5.5 9l5.5 5.5" /></button>
         <span aria-live={playing ? 'off' : 'polite'}>{names[screens[at]][0]}</span>
         <button type="button" aria-label={play.next} disabled={at === last} onClick={() => go(1)}><Icon d="M7 3.5 12.5 9 7 14.5" /></button>
-        <button type="button" className="play" aria-label={playing ? play.pause : play.play} onClick={() => setPlaying(!playing)}>
-          <Icon d={playing ? 'M6 4v10M12 4v10' : 'M6 3.5v11L14 9z'} />
-        </button>
       </div>
     </div>
   );
