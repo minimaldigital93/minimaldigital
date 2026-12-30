@@ -55,7 +55,7 @@ export default function Screens({ lang, names, devices: labels, play }: { lang: 
     if (!playing) return;
     // Walks to the last screen, then back again.
     const timer = setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || document.querySelector('.welcome')) return;
       setPlace((p) => {
         const turn = p.at + p.dir > last || p.at + p.dir < 0;
         const next = turn ? -p.dir : p.dir;
