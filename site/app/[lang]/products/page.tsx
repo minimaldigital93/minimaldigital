@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Chrome';
-import { screen } from '@/lib/shots';
+import Trio from '@/components/Trio';
 import { alternates, at, langOf, textFor } from '@/lib/text';
 
 export const dynamic = 'force-dynamic';
@@ -29,11 +29,7 @@ export default async function Products({ params }: Props) {
             <span className="for">{t.amsFor}</span>
             <span className="go">{t.viewAms}</span>
           </span>
-          <span className="trio">
-            <img src={screen(lang, 'dash.jpg')} alt={t.trioAlt} width={1600} height={1000} />
-            <img src={screen(lang, 'tablet/dash.webp')} alt="" width={1025} height={1475} />
-            <img src={screen(lang, 'phone/dash.webp')} alt="" width={585} height={1266} />
-          </span>
+          <Trio lang={lang} alt={t.trioAlt} />
         </Link>
       </main>
     </>

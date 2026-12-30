@@ -32,6 +32,7 @@ const en = {
   play: { play: 'Play', pause: 'Pause', again: 'Play again', example: 'Animated example: ', previous: 'Previous screen', next: 'Next screen', screens: 'AMS screens', device: 'Show AMS on' },
   devices: { desktop: 'Desktop', tablet: 'Tablet', phone: 'Phone' },
   screens: {
+    all: ['Every device', 'AMS dashboard on a computer, a tablet and a phone'],
     login: ['Sign in', 'AMS sign-in page with the Phnom Penh skyline'],
     dash: ['Dashboard', 'AMS dashboard with who has paid, income, expense and profit'],
     rooms: ['Rooms', 'AMS floors and rooms, showing which rooms are free'],
@@ -73,6 +74,7 @@ const km: Text = {
   play: { play: 'ចាក់', pause: 'ផ្អាក', again: 'ចាក់ម្តងទៀត', example: 'ឧទាហរណ៍មានចលនា៖ ', previous: 'អេក្រង់មុន', next: 'អេក្រង់បន្ទាប់', screens: 'អេក្រង់ AMS', device: 'បង្ហាញ AMS លើ' },
   devices: { desktop: 'កុំព្យូទ័រ', tablet: 'ថេប្លេត', phone: 'ទូរស័ព្ទ' },
   screens: {
+    all: ['គ្រប់ឧបករណ៍', 'ផ្ទាំងគ្រប់គ្រង AMS លើកុំព្យូទ័រ ថេប្លេត និងទូរស័ព្ទ'],
     login: ['ចូលគណនី', 'ទំព័រចូលគណនី AMS ជាមួយទេសភាពភ្នំពេញ'],
     dash: ['ផ្ទាំងគ្រប់គ្រង', 'ផ្ទាំងគ្រប់គ្រង AMS បង្ហាញអ្នកដែលបានបង់ ចំណូល ចំណាយ និងប្រាក់ចំណេញ'],
     rooms: ['បន្ទប់', 'ជាន់ និងបន្ទប់ក្នុង AMS បង្ហាញបន្ទប់ទំនេរ'],

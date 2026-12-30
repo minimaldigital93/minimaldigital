@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Trio from '@/components/Trio';
 import { screen } from '@/lib/shots';
 import type { Lang, Text } from '@/lib/text';
 
-// In the order an owner meets them, from signing in to the report.
-const screens = ['login', 'dash', 'rooms', 'tenants', 'bills', 'rev', 'cal', 'report'] as const;
-const last = screens.length - 1;
+// In the order an owner meets them, from signing in to the report. `all` is the picture of three devices together.
+// The narrow tablet and phone frames are too small for it, so only the desktop tab starts with it.
+const single = ['login', 'dash', 'rooms', 'tenants', 'bills', 'rev', 'cal', 'report'] as const;
+const screensFor = (device: Device) => (device === 'desktop' ? (['all', ...single] as const) : single);
 
 // Pictures of the same screens on each device. `spread` is how far the neighbours stand to the side, in % of the width.
 const devices = {
@@ -17,12 +19,12 @@ const devices = {
 type Device = keyof typeof devices;
 const deviceNames = Object.keys(devices) as Device[];
 
-function pose(offset: number, spread: number) {
+function pose(offset: number, spread: number, alone = false) {
   const far = Math.abs(offset);
   const side = Math.sign(offset);
   return {
     zIndex: 10 - far,
-    opacity: far === 0 ? 1 : far === 1 ? 0.6 : 0,
+    opacity: far === 0 ? 1 : far === 1 && !alone ? 0.6 : 0,
     transform: `translateX(${side * (far > 1 ? spread * 1.45 : spread * far)}%) translateZ(${-420 * far}px) rotateY(${-side * 16}deg)`,
   };
 }
@@ -35,6 +37,10 @@ export default function Screens({ lang, names, devices: labels, play }: { lang: 
   const [{ at, dir }, setPlace] = useState({ at: 0, dir: 1 });
   const [playing, setPlaying] = useState(true);
   const [device, setDevice] = useState<Device>('desktop');
+  const screens = screensFor(device);
+  const last = screens.length - 1;
+  // The three devices have gaps between them, so nothing stands behind them.
+  const alone = screens[at] === 'all';
   const { dir: folder, type, width, height, spread } = devices[device];
 
   useEffect(() => {
@@ -57,7 +63,14 @@ export default function Screens({ lang, names, devices: labels, play }: { lang: 
       });
     }, 2800);
     return () => clearInterval(timer);
-  }, [playing]);
+  }, [playing, last]);
+
+  // Another device keeps the same screen on show.
+  const choose = (next: Device) => {
+    const shift = screensFor(next).length - screens.length;
+    setDevice(next);
+    setPlace((p) => ({ ...p, at: Math.max(0, p.at + shift) }));
+  };
 
   // Pressing an arrow also stops the pictures from moving by themselves.
   const go = (step: number) => {
@@ -69,14 +82,15 @@ export default function Screens({ lang, names, devices: labels, play }: { lang: 
     <div role="group" aria-roledescription="carousel" aria-label={play.screens}>
       <div className="devices" role="group" aria-label={play.device} data-at={deviceNames.indexOf(device)}>
         {deviceNames.map((d) => (
-          <button key={d} type="button" aria-pressed={d === device} onClick={() => setDevice(d)}>
+          <button key={d} type="button" aria-pressed={d === device} onClick={() => choose(d)}>
             <Icon d={devices[d].icon} />{labels[d]}
           </button>
         ))}
       </div>
       <div key={device} className={`stage ${device}`}>
-        {screens.map((s, i) => (
-          <img key={s} src={screen(lang, `${folder}${s}.${type}`)} alt={names[s][1]} width={width} height={height} aria-hidden={i !== at} style={pose(i - at, spread)} />
+        {screens.map((s, i) => (s === 'all'
+          ? <span key={s} className="slide" aria-hidden={i !== at} style={pose(i - at, spread, alone)}><Trio lang={lang} alt={names[s][1]} /></span>
+          : <img key={s} src={screen(lang, `${folder}${s}.${type}`)} alt={names[s][1]} width={width} height={height} aria-hidden={i !== at} style={pose(i - at, spread, alone)} />
         ))}
       </div>
       <div className="controls">
