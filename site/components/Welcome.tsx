@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Trio from '@/components/Trio';
 import type { Lang, Text } from '@/lib/text';
-import { welcomeCookie } from '@/lib/welcome';
+import { welcomeClosed, welcomeCookie } from '@/lib/welcome';
 
 /**
  * Announces AMS over the home page for 3 seconds, once per visitor. The page leaves it out when the cookie is there.
@@ -15,7 +15,10 @@ export default function Welcome({ lang, lead, trioAlt, t }: { lang: Lang; lead: 
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      window.dispatchEvent(new Event(welcomeClosed));
+      return;
+    }
     document.cookie = `${welcomeCookie}=1; path=/; max-age=31536000; samesite=lax`;
     box.current?.focus({ preventScroll: true });
     const close = () => setOpen(false);

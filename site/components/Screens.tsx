@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Trio from '@/components/Trio';
 import { screen } from '@/lib/shots';
 import type { Lang, Text } from '@/lib/text';
+import { welcomeClosed } from '@/lib/welcome';
 
 // In the order an owner meets them, from signing in to the report. `all` is the picture of three devices together.
 // The narrow tablet and phone frames are too small for it, so only the desktop tab starts with it.
@@ -54,15 +55,19 @@ export default function Screens({ lang, names, devices: labels, play }: { lang: 
   useEffect(() => {
     if (!playing) return;
     // Walks to the last screen, then back again.
-    const timer = setInterval(() => {
+    const move = () => {
       if (document.hidden || document.querySelector('.welcome')) return;
       setPlace((p) => {
         const turn = p.at + p.dir > last || p.at + p.dir < 0;
         const next = turn ? -p.dir : p.dir;
         return { at: p.at + next, dir: next };
       });
-    }, 2800);
-    return () => clearInterval(timer);
+    };
+    let timer = setInterval(move, 2800);
+    // The first picture gets its full time after the welcome.
+    const restart = () => { clearInterval(timer); timer = setInterval(move, 2800); };
+    window.addEventListener(welcomeClosed, restart);
+    return () => { clearInterval(timer); window.removeEventListener(welcomeClosed, restart); };
   }, [playing, last]);
 
   // Another device keeps the same screen on show.
